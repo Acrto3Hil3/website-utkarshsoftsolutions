@@ -15,7 +15,7 @@ export const companyConfig = {
     tagline: 'Build · Automate · Scale',
     description:
       'Custom Software Development, AI Solutions, ERP, Cloud Infrastructure, Automation & Digital Transformation.',
-    url: env('VITE_APP_URL') ?? 'https://utkarshsoftsolutions.com', // TODO: final production domain
+    url: env('VITE_APP_URL') ?? 'https://utkarshsoftsolutions.vercel.app', // switch to the custom domain once it is live
     email: 'utkarshsoftsolutions@gmail.com',
     founderEmail: 'subhashyadav98146@gmail.com',
     phone: '+91 62838 44258',
@@ -41,7 +41,7 @@ export const companyConfig = {
     facebook: env('VITE_FACEBOOK') ?? 'https://www.facebook.com/share/14e2ZaufKDh/',
     github: env('VITE_GITHUB') ?? 'https://github.com/Acrto3Hil3/website-utkarshsoftsolutions',
     whatsapp: env('VITE_WHATSAPP') ?? 'https://wa.me/916283844258',
-    portfolio: env('VITE_PORTFOLIO') ?? 'https://utkarshsoftsolutions.com', // TODO: portfolio URL
+    portfolio: env('VITE_PORTFOLIO') ?? 'https://utkarshsoftsolutions.vercel.app', // TODO: portfolio URL
     email: 'mailto:utkarshsoftsolutions@gmail.com',
     phone: 'tel:+916283844258',
   },

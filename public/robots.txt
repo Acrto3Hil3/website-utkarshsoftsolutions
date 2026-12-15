@@ -1,4 +1,6 @@
+# Search engines and AI assistants (Google, Bing, ChatGPT, Perplexity, Claude, Gemini) are all welcome.
 User-agent: *
 Allow: /
+Disallow: /api/
 
-Sitemap: https://utkarshsoftsolutions.com/sitemap.xml
+Sitemap: https://utkarshsoftsolutions.vercel.app/sitemap.xml
