@@ -9,6 +9,7 @@ const backgrounds: Record<string, string> = {
   store: 'arcade', cloud: 'stratus', care: 'ascent', assembly: 'draft',
   kundan: 'facets', karma: 'routes', gear: 'mechanics', quantara: 'lattice',
   leaves: 'vellum', orbita: 'ether', sky: 'ether',
+  billing: 'dispatch', khata: 'network', seo: 'planes',
 }
 
 // Paint travelling highlights along the actual edges in each environment.

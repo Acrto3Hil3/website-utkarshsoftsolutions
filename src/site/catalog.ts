@@ -89,7 +89,7 @@ export const offerings: Service[] = [
     faq: [['Can HRA vary by employee group?', 'The application can use configurable components. Your payroll adviser must supply and validate the rules before they are used.'], ['Can we begin with attendance only?', 'Yes. Attendance and leave tracking can be scoped separately from salary calculations and payslips.']],
   },
   {
-    id: 'billing-gst', name: 'Billing & GST invoicing', group: 'Operations', image: 'commerce', color: '#ffc27a', custom: true,
+    id: 'billing-gst', name: 'Billing & GST invoicing', group: 'Operations', image: 'billing', color: '#ffc27a', custom: true,
     intro: 'Billing software for shops, wholesalers and factories: GST invoices, estimates, payments received and daily sales in one place.',
     benefits: 'Make a correct GST bill in seconds and see what was sold, collected and still pending without checking registers.',
     deliverables: ['Item, tax and customer setup', 'Billing screen and printable GST invoice', 'Sales, tax and payment reports'],
@@ -98,7 +98,7 @@ export const offerings: Service[] = [
     faq: [['Can the billing software update stock automatically?', 'Yes. Billing can be linked to inventory so each sale reduces stock, and purchases add to it.'], ['Can I send the bill to customers on WhatsApp?', 'Yes. Invoices can be shared as a PDF or link on WhatsApp from the billing screen.'], ['Will it file my GST return?', 'The software prepares sales and tax reports for your accountant. Filing and tax rules should be confirmed with your CA.']],
   },
   {
-    id: 'udhaari-khata', name: 'Udhaari & khata software', group: 'Operations', image: 'payroll', color: '#b9d98a', custom: true,
+    id: 'udhaari-khata', name: 'Udhaari & khata software', group: 'Operations', image: 'khata', color: '#b9d98a', custom: true,
     intro: 'A digital khata for credit sales: who owes what, since when, and automatic WhatsApp reminders so payments come in on time.',
     benefits: 'Replace the paper bahi-khata with a ledger that totals itself and reminds customers for you.',
     deliverables: ['Customer and opening-balance setup', 'Credit, payment and ledger screens', 'Reminder messages and outstanding reports'],
@@ -107,7 +107,7 @@ export const offerings: Service[] = [
     faq: [['Can I move my existing khata into the software?', 'Yes. We enter or import each customer with their opening balance so the ledger starts from your current figures.'], ['Can customers see their own statement?', 'A statement can be shared on WhatsApp as a PDF whenever you or the reminder schedule sends it.']],
   },
   {
-    id: 'seo-google-ads', name: 'SEO & Google Ads', group: 'Marketing', image: 'web', color: '#9fd0ff',
+    id: 'seo-google-ads', name: 'SEO & Google Ads', group: 'Marketing', image: 'seo', color: '#9fd0ff',
     intro: 'Get found on Google: website SEO, Google Business Profile setup and Google and Meta ads that bring enquiries, not just clicks.',
     benefits: 'Show up when people nearby search for what you sell, and measure which searches and ads bring calls and WhatsApp enquiries.',
     deliverables: ['Keyword and competitor review', 'On-page SEO and Google Business Profile setup', 'Ad campaigns with monthly reporting'],
