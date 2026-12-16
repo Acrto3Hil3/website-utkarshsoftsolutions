@@ -59,7 +59,7 @@ function Footer({ simple }: { simple: boolean }) {
       <nav aria-label="Sitemap">
         <div>{primaryLinks.slice(0, 3).map(([text, to]) => <Link to={to} key={to}>{text}</Link>)}<Link to="/pricing">Pricing & Packages</Link></div>
         <div>{primaryLinks.slice(4).map(([text, to]) => <Link to={to} key={to}>{text}</Link>)}<Link to="/testimonials">Testimonials & Reviews</Link><Link to="/insights">Insights / Blog</Link></div>
-        <div><Link to="/contact">Contact</Link><Link to="/faq">FAQ</Link><Link to="/contact?quote=1">Get a Quote <ArrowUpRight size={14} /></Link></div>
+        <div><Link to="/contact">Contact</Link><Link to="/faq">FAQ</Link><Link to="/software-company-ludhiana">Software Company in Ludhiana</Link><Link to="/contact?quote=1">Get a Quote <ArrowUpRight size={14} /></Link></div>
       </nav>
     </div>
     <div className="wrap colophon"><div>© 2026 Utkarsh Soft Solutions</div>
@@ -128,6 +128,7 @@ function ServicePage() {
   return <div className="wrap service-detail" style={accent(service.color)}>
     <Backdrop name={service.image} />
     <ImageHero label={<Back to="/services">All services</Back>} title={service.name} text={service.intro} image={service.image}>
+      <p>Based in <Link to="/software-company-ludhiana">Ludhiana, Punjab</Link>. Serving businesses across India.</p>
       <div className="actions"><Start id={slug}>Enquire about this service</Start><Link className="sub-action" to={`/pricing?service=${slug}`}>Pricing & Packages <ArrowRight /></Link></div>
     </ImageHero>
     <section className="slice service-outline">
@@ -279,7 +280,7 @@ function About() {
       <figure><img src="/film/subhash.webp" alt="Subhash Yadav" width="690" height="690" /><figcaption>Subhash Yadav<span>Founder & CTO</span></figcaption></figure>
     </div>
     <section className="slice founder-quote"><Eyebrow>From the founder</Eyebrow><blockquote>“We don’t just build software. We build technology that helps businesses grow, automate and innovate.”</blockquote><cite>Subhash Yadav</cite></section>
-    <section className="slice split-section purpose"><h2>Our mission.</h2><div><p>Make useful software and AI accessible to more businesses. We start with how people work, then design tools that fit the job.</p>
+    <section className="slice split-section purpose"><h2>Our mission.</h2><div><p>Utkarsh Soft Solutions is a software development company based in Ludhiana, Punjab. Our mission: make useful software and AI accessible to more businesses. We start with how people work, then design tools that fit the job.</p>
       <p>Our capabilities span web and mobile development, ERP and CRM, inventory, commerce, payroll, automation, cloud deployment and support.</p>
       <Link to="/portfolio" className="sub-action">See the work <ArrowUpRight /></Link></div>
     </section>
@@ -306,7 +307,7 @@ function Contact() {
   return <div className="wrap contact-page">
     <div className="intro">
       <Eyebrow>Contact</Eyebrow><Heading>{quote ? <>Get a <span className="ice">Quote</span></> : id === 'michi' ? <>Ask about <span className="ice">MICHI</span></> : <>Start a <span className="ice">Project</span></>}</Heading>
-      <p className="lead">Tell us what you have in mind, or reach us directly.</p>
+      <p className="lead">Tell us what you have in mind, or reach us directly. Based in Ludhiana, Punjab, India.</p>
       <div className="channels">
         <a href={mail}><Mail />{email}</a><a href={telephone}><Phone />{phone}</a>
         <a href={socials.whatsapp} {...outside}><MessageCircle />Chat on WhatsApp <ArrowUpRight /></a>
@@ -380,6 +381,52 @@ function Legal({ privacy }: { privacy?: boolean }) {
     <div className="prose">{content.map(([title,text]) => <section key={title}><h2>{title}</h2><p>{text}</p></section>)}<a className="sub-action" href={mail}>{email} <ArrowUpRight /></a></div>
   </div>
 }
+// Names people actually type into Google, used for page titles and the Ludhiana page.
+const searchNames: Record<string, string> = {
+  'web-development': 'Website Development', 'mobile-apps': 'Android & Mobile App Development',
+  'custom-software': 'Custom Software Development', 'erp-crm': 'ERP & CRM Software',
+  'inventory': 'Inventory Management Software', 'e-commerce': 'E-commerce Website Development',
+  'hrms-payroll': 'HRMS & Payroll Software', 'ai-integrations': 'AI Automation & Integrations',
+  'whatsapp-automation': 'WhatsApp Automation', 'cloud-deployment': 'Cloud Deployment & Hosting',
+  'maintenance-support': 'Software Maintenance & Support',
+}
+const ludhianaFaq: Question[] = [
+  ['Are you a software company in Ludhiana?', 'Yes. Utkarsh Soft Solutions is based in Ludhiana, Punjab, and works with businesses in Ludhiana, across Punjab and the rest of India.'],
+  ['How much does a website or software project cost in Ludhiana?', 'It depends on scope. A business website, an e-commerce store and a full ERP are very different amounts of work. We give a fixed written quote after a short conversation about what you need.'],
+  ['Can you automate WhatsApp for my business?', 'Yes. We set up WhatsApp Business automation that answers common enquiries, collects order details and hands the chat to you when a person is needed.'],
+  ['What is business automation?', 'Replacing repeated manual work, such as re-typing orders, sending reminders, updating stock or preparing reports, with software that does it for you. We often combine it with AI for reading documents and answering questions.'],
+  ['Do you build custom software or sell ready-made software?', 'We build custom software around how your business works, including ERP, CRM, inventory, billing, HRMS and payroll, and we hand over the source code.'],
+  ['Do you support the software after launch?', 'Yes. We offer maintenance and support plans for fixes, updates, hosting and new features.'],
+]
+function Ludhiana() {
+  return <div className="wrap service-detail">
+    <ImageHero label={<Eyebrow>Ludhiana, Punjab</Eyebrow>} title={<>Software Company <span className="ice">in Ludhiana</span></>}
+      text="Utkarsh Soft Solutions is an IT and software development company in Ludhiana. We build websites, custom software, ERP, mobile apps, AI automation and WhatsApp automation for businesses in Ludhiana, across Punjab and throughout India." image="enterprise">
+      <div className="actions"><Start>Start a project</Start><a className="sub-action" href={socials.whatsapp} {...outside}>WhatsApp us <ArrowUpRight /></a></div>
+    </ImageHero>
+    <section className="slice split-section">
+      <div><Eyebrow>Services</Eyebrow><h2>What we build for Ludhiana businesses.</h2></div>
+      <div className="related-links">{offerings.map(s => <Link key={s.id} to={`/services/${s.id}`}><div>{searchNames[s.id] ?? s.name} in Ludhiana<small>{s.intro}</small></div><ArrowUpRight /></Link>)}</div>
+    </section>
+    <section className="slice split-section">
+      <div><Eyebrow>Business automation</Eyebrow><h2>Less manual work, fewer mistakes.</h2></div>
+      <div className="prose">
+        <p>Many Ludhiana manufacturers, traders and shops still run on registers, Excel sheets and phone calls. We replace that with software that fits the way you already work: stock and orders in one place, GST-ready billing, payroll for your staff, and dashboards you can open on your phone.</p>
+        <p>With AI automation and WhatsApp automation, routine customer questions, order details and reminders are handled automatically, so your team spends time on the work that needs a person.</p>
+        <p>We work with manufacturing and auto parts units, hosiery and textile businesses, cycle and cycle-parts makers, wholesalers and distributors, retailers and jewellers, schools, clinics and service businesses.</p>
+      </div>
+    </section>
+    <section className="slice split-section">
+      <div><Eyebrow>Areas we serve</Eyebrow><h2>Ludhiana, Punjab and across India.</h2></div>
+      <div className="prose"><p>Ludhiana, Khanna, Jagraon, Mandi Gobindgarh, Moga, Jalandhar, Phagwara, Chandigarh, Mohali and the rest of Punjab, plus clients anywhere in India and abroad. Call <a href={telephone}>{phone}</a> or email <a href={mail}>{email}</a>.</p></div>
+    </section>
+    <section className="slice split-section">
+      <div><Eyebrow>FAQ</Eyebrow><h2>Questions from Ludhiana businesses.</h2></div>
+      <Questions items={ludhianaFaq} />
+    </section>
+  </div>
+}
+
 function Missing() {
   return <div className="wrap short-intro intro"><Eyebrow>404</Eyebrow><Heading>Page not found</Heading><Link to="/" className="sub-action">Return to the film <ArrowRight /></Link></div>
 }
@@ -393,7 +440,14 @@ export function SitePages() {
     if (target) target.scrollIntoView()
     else window.scrollTo(0, 0)
     const title = document.querySelector('.pages h1')?.textContent?.replace(/\.$/, '')
-    document.title = `${pathname === '/about' ? 'About' : pathname === '/products' ? 'Products' : title || 'Explore'} — Utkarsh Soft Solutions`
+    const service = offerings.find(s => pathname === `/services/${s.id}`)
+    document.title = service ? `${searchNames[service.id] ?? service.name} in Ludhiana | Utkarsh Soft Solutions`
+      : pathname === '/software-company-ludhiana' ? 'Software & IT Company in Ludhiana | Utkarsh Soft Solutions'
+      : pathname === '/services' ? 'Software Development Services in Ludhiana | Utkarsh Soft Solutions'
+      : `${pathname === '/about' ? 'About' : pathname === '/products' ? 'Products' : title || 'Explore'} | Utkarsh Soft Solutions, Ludhiana`
+    document.querySelector('meta[name=description]')?.setAttribute('content', service
+      ? `${service.intro} ${searchNames[service.id] ?? service.name} by Utkarsh Soft Solutions, Ludhiana, Punjab.`
+      : 'Utkarsh Soft Solutions, Ludhiana: website development, custom software, ERP, mobile apps, AI automation and WhatsApp automation for businesses in Punjab and across India.')
     document.querySelector('link[rel=canonical]')?.setAttribute('href', `https://utkarshsoftsolutions.vercel.app${pathname}`)
     document.querySelector('meta[name=robots]')?.setAttribute('content', title === 'Page not found' ? 'noindex' : 'index, follow, max-image-preview:large')
   }, [pathname, hash, key])
@@ -413,6 +467,7 @@ export function SitePages() {
         <Route path="about" element={<About />} />
         <Route path="testimonials" element={<Reviews />} />
         <Route path="contact" element={<Contact />} />
+        <Route path="software-company-ludhiana" element={<Ludhiana />} />
         <Route path="faq" element={<FAQ />} />
         <Route path="insights" element={<Insights />} />
         <Route path="insights/:slug" element={<ArticlePage />} />
