@@ -1,0 +1,9 @@
+# gitleaks has no built-in Resend rule; keep the defaults and add one.
+[extend]
+useDefault = true
+
+[[rules]]
+id = "resend-api-key"
+description = "Resend API key"
+regex = '''\bre_[A-Za-z0-9]{8}_[A-Za-z0-9]{24}\b'''
+keywords = ["re_"]
