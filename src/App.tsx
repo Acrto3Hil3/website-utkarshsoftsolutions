@@ -17,7 +17,11 @@ function Film() {
   const [panel, setPanel] = useState<Panel | null>(null)
 
   useLayoutEffect(() => {
-    document.title = 'Utkarsh Soft Solutions — Engineering Digital Experiences'
+    // Keep the homepage head in sync with index.html after visiting other routes.
+    document.title = 'Utkarsh Soft Solutions | Software Development Company in Ludhiana'
+    document.querySelector('meta[name=description]')?.setAttribute('content', 'Software development company in Ludhiana, Punjab. Website development, custom software, ERP, billing and GST software, mobile apps, AI, business and WhatsApp automation, SEO for businesses across India.')
+    document.querySelector('link[rel=canonical]')?.setAttribute('href', 'https://utkarshsoftsolutions.vercel.app/')
+    document.querySelector('meta[name=robots]')?.setAttribute('content', 'index, follow, max-image-preview:large')
     if (!location.hash) window.scrollTo(0, 0)
     return director.mount(stage.current!, { current: setCurrent })
   }, [director])

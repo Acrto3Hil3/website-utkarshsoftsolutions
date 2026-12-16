@@ -125,6 +125,7 @@ function Footer() {
       </span>
       <a href={`tel:${phone.replaceAll(' ', '')}`}>{phone}</a>
       <a className="flex items-center gap-1" href={linkedin} target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight /></a>
+      <Link to="/software-company-ludhiana">Ludhiana, Punjab</Link>
       <span className="copyright">© 2026 Utkarsh Soft Solutions</span>
     </footer>
   )
@@ -151,7 +152,7 @@ export function Scenes({ go, open }: SceneActions) {
           <div className="copy hero-copy">
             <Label>Build <i /> Automate <i /> Scale</Label>
             <h1 className="headline display"><span>Engineering</span>{' '}<span>Digital</span>{' '}<span className="ice">Experiences.</span></h1>
-            <p className="body-text">We build intelligent software, powerful digital products and technology-driven solutions that help businesses grow.</p>
+            <p className="body-text">A software development company in Ludhiana, Punjab. We build intelligent software, websites and automation that help businesses grow.</p>
             <div className="hero-actions explore flex items-center">
               <Link className="pill solid-pill" to="/portfolio">Explore Our Work <ArrowRight aria-hidden="true" /></Link>
               <Link className="pill outline-pill" to="/contact">Start a Project <ArrowUpRight aria-hidden="true" /></Link>
