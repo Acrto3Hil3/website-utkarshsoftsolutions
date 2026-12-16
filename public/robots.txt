@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://utkarshsoftsolutions.vercel.app/sitemap.xml

@@ -394,6 +394,8 @@ export function SitePages() {
     else window.scrollTo(0, 0)
     const title = document.querySelector('.pages h1')?.textContent?.replace(/\.$/, '')
     document.title = `${pathname === '/about' ? 'About' : pathname === '/products' ? 'Products' : title || 'Explore'} — Utkarsh Soft Solutions`
+    document.querySelector('link[rel=canonical]')?.setAttribute('href', `https://utkarshsoftsolutions.vercel.app${pathname}`)
+    document.querySelector('meta[name=robots]')?.setAttribute('content', title === 'Page not found' ? 'noindex' : 'index, follow, max-image-preview:large')
   }, [pathname, hash, key])
   return <div className="pages">
     <div className="inner-top"><SiteHeader /></div>

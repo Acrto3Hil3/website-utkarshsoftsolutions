@@ -31,7 +31,7 @@
   ],
   "rewrites": [
     {
-      "source": "/((?!api/|assets/|film/|favicon.svg|google96a9f74141b6f3ee.html).*)",
+      "source": "/((?!api/|assets/|film/|favicon.svg|robots.txt|sitemap.xml|og-image.jpg|google96a9f74141b6f3ee.html).*)",
       "destination": "/index.html"
     }
   ]
