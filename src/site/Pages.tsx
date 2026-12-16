@@ -389,6 +389,8 @@ const searchNames: Record<string, string> = {
   'hrms-payroll': 'HRMS & Payroll Software', 'ai-integrations': 'AI Automation & Integrations',
   'whatsapp-automation': 'WhatsApp Automation', 'cloud-deployment': 'Cloud Deployment & Hosting',
   'maintenance-support': 'Software Maintenance & Support',
+  'billing-gst': 'Billing & GST Software', 'udhaari-khata': 'Udhaari & Khata Software',
+  'seo-google-ads': 'SEO & Google Ads Services',
 }
 const ludhianaFaq: Question[] = [
   ['Are you a software company in Ludhiana?', 'Yes. Utkarsh Soft Solutions is based in Ludhiana, Punjab, and works with businesses in Ludhiana, across Punjab and the rest of India.'],
