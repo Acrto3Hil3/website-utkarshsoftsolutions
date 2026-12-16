@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://utkarshsoftsolutions.com/sitemap.xml
+Sitemap: https://utkarshsoftsolutions.vercel.app/sitemap.xml

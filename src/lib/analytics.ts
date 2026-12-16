@@ -6,7 +6,7 @@
  * - Loads only when the corresponding VITE_ id is set at build time.
  * - Can be force-disabled with VITE_ENABLE_ANALYTICS=false /
  *   VITE_ENABLE_CLARITY=false.
- * - trackEvent() is safe to call anywhere — it no-ops when GA is absent.
+ * - trackEvent() is safe to call anywhere; it no-ops when GA is absent.
  */
 
 declare global {
@@ -51,11 +51,14 @@ export type AnalyticsEvent =
   | 'contact_form_success'
   | 'contact_form_error'
   | 'cta_click'
+  | 'chat_open'
+  | 'chat_message'
   | 'social_click'
   | 'whatsapp_click'
   | 'email_click'
   | 'phone_click'
   | 'project_link_click'
+  | 'hero_filter'
   | 'qr_view'
   | 'download'
 

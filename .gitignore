@@ -43,3 +43,13 @@ coverage/
 # Misc
 *.tmp
 *.bak
+
+# Local AI-tool installs (personal, not part of the website)
+.agents/
+.claude/
+.codex/
+.taste-skill/
+.github/agents/
+.github/hooks/
+.github/skills/
+skills-lock.json

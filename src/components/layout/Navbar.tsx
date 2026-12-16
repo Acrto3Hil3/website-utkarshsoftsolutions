@@ -1,49 +1,81 @@
-import { siteConfig } from '../../lib/site-config'
-import { assets } from '../../lib/assets'
+import { useEffect, useState } from 'react'
+import * as Dialog from '@radix-ui/react-dialog'
 import { trackEvent } from '../../lib/analytics'
 
-/**
- * Fixed top navigation — extracted verbatim from the
- * `utkarsh_soft_solutions_premium_refined_hero` Stitch export.
- * Links come from siteConfig.nav; "Home" keeps the export's active styling.
- */
+const NAV = [
+  { label: 'Services', href: '#services' },
+  { label: 'Work', href: '#work' },
+  { label: 'Pricing', href: '#pricing' },
+  { label: 'Process', href: '#process' },
+  { label: 'FAQ', href: '#faq' },
+]
+
 export default function Navbar() {
+  const [open, setOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+
+  useEffect(() => {
+    const onScroll = (): void => setScrolled(window.scrollY > 12)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
   return (
-    <nav className="fixed top-0 w-full z-[100] bg-surface/60 backdrop-blur-[32px] border-b border-white/20 shadow-[0_1px_15px_rgba(255,255,255,0.1)]">
-      <div className="flex justify-between items-center px-margin py-4 max-w-max-width mx-auto">
-        <div className="flex items-center gap-4">
-          <img
-            alt="UTKARSH Logo"
-            className="h-[86px] w-auto transition-transform hover:scale-105"
-            src={assets.logo}
-          />
-          <span className="font-hero-display-mobile text-heading-md font-bold text-on-surface tracking-tight">
-            UTKARSH
-          </span>
-        </div>
-        <div className="hidden md:flex items-center gap-lg">
-          {siteConfig.nav.map((item, index) => (
-            <a
-              key={item.href}
-              className={
-                index === 0
-                  ? 'font-body-sm text-body-sm uppercase tracking-wider text-primary font-bold border-b-2 border-primary pb-1'
-                  : 'font-body-sm text-body-sm uppercase tracking-wider text-on-surface-variant hover:text-primary transition-colors'
-              }
-              href={item.href}
-            >
-              {item.label}
+    <header
+      className={`fixed top-0 inset-x-0 z-50 transition-all duration-200 ${
+        scrolled ? 'bg-white/90 backdrop-blur-xl shadow-[0_1px_0_var(--rule)]' : ''
+      }`}
+    >
+      <div className="shell h-[76px] flex items-center justify-between gap-6">
+        <a href="#home" className="flex items-center gap-2.5 no-underline shrink-0">
+          <img src="/logo.webp" alt="" width={32} height={32} className="w-8 h-8 rounded-full" />
+          <span className="font-extrabold text-ink tracking-[-0.03em]">Utkarsh</span>
+        </a>
+
+        <nav className="hidden lg:flex items-center gap-8">
+          {NAV.map((n) => (
+            <a key={n.href} href={n.href} className="text-small font-semibold text-ink-muted no-underline hover:text-ink transition-colors">
+              {n.label}
             </a>
           ))}
+        </nav>
+
+        <div className="flex items-center gap-2">
+          <a href="#contact" onClick={() => trackEvent('cta_click', { cta: 'nav' })} className="hidden sm:inline-flex btn btn-plain !min-h-[44px] !px-5 !text-[15px]">
+            Get a quote
+          </a>
+
+          <Dialog.Root open={open} onOpenChange={setOpen}>
+            <Dialog.Trigger asChild>
+              <button aria-label="Open menu" className="lg:hidden grid place-items-center w-11 h-11 rounded-xl bg-paper-soft text-ink">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+              </button>
+            </Dialog.Trigger>
+            <Dialog.Portal>
+              <Dialog.Overlay className="fixed inset-0 z-[60] bg-ink/30" />
+              <Dialog.Content className="fixed inset-y-0 right-0 z-[61] w-full max-w-[320px] bg-white p-6 flex flex-col focus:outline-none">
+                <div className="flex items-center justify-between mb-8">
+                  <Dialog.Title className="font-extrabold text-ink">Menu</Dialog.Title>
+                  <Dialog.Close aria-label="Close menu" className="grid place-items-center w-11 h-11 rounded-xl bg-paper-soft text-ink">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+                  </Dialog.Close>
+                </div>
+                <ul className="list-none m-0 p-0 grid gap-1">
+                  {NAV.map((n) => (
+                    <li key={n.href}>
+                      <a href={n.href} onClick={() => setOpen(false)} className="block py-3 text-lead font-bold text-ink no-underline">
+                        {n.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+                <a href="#contact" onClick={() => setOpen(false)} className="btn btn-hot mt-auto w-full">Get a quote</a>
+              </Dialog.Content>
+            </Dialog.Portal>
+          </Dialog.Root>
         </div>
-        <a
-          className="bg-secondary-container text-white px-8 py-3 rounded-[16px] font-bold text-body-sm uppercase tracking-widest btn-primary-hover shadow-lg shadow-secondary-container/20"
-          href="#contact"
-          onClick={() => trackEvent('cta_click', { cta: 'navbar_get_started' })}
-        >
-          Get Started
-        </a>
       </div>
-    </nav>
+    </header>
   )
 }

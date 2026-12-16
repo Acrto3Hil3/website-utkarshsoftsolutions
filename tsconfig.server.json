@@ -15,5 +15,8 @@
     "noEmit": true,
     "allowImportingTsExtensions": true
   },
-  "include": ["server", "api"]
+  /* src/config is in here because the chat assistant grounds itself in the
+     site's own content instead of a second copy of it. Those files are plain
+     data with no component or DOM dependency; see src/config/icon-names.ts. */
+  "include": ["server", "api", "src/config/content.ts", "src/config/icon-names.ts"]
 }

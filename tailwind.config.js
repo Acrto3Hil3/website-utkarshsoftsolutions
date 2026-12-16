@@ -1,120 +1,42 @@
 /**
- * Tailwind config — 1:1 with the Stitch "Kinetic Deep" design system export.
- * DO NOT edit token values: they must match the exported design exactly.
+ * Light ground, bold sans, one hot accent.
+ *
+ * Taken from Attio, Ramp, Mercury and Framer, opened and measured rather than
+ * read about: three of the four are white or near-white, none uses a serif
+ * display face, all put a low-friction CTA in the hero, and all show the thing
+ * itself in a rounded tray below the fold.
+ *
+ * The drama comes from the dark video trays sitting on a white page, not from
+ * darkening the whole site. Measured on #FFFFFF: ink 18.1:1, muted 5.9:1,
+ * accent #C2410C 5.2:1 on white and 4.8:1 on the tile fill. White on the
+ * accent gradient: 5.2:1 at its lightest stop.
  */
 /** @type {import('tailwindcss').Config} */
 export default {
-  darkMode: 'class',
   content: ['./index.html', './src/**/*.{ts,tsx}'],
   theme: {
     extend: {
       colors: {
-        'inverse-primary': '#005ac2',
-        'on-secondary-fixed': '#341100',
-        secondary: '#ffb690',
-        'surface-variant': '#2e3447',
-        'on-surface': '#dce2fa',
-        'secondary-container': '#ec6a06',
-        'surface-bright': '#32394c',
-        'surface-container-high': '#232a3c',
-        'on-tertiary-container': '#461f00',
-        'on-primary-fixed-variant': '#004395',
-        outline: '#8c909f',
-        'surface-container-highest': '#2e3447',
-        background: '#0c1324',
-        'on-background': '#dce2fa',
-        'on-tertiary': '#502400',
-        'on-secondary-fixed-variant': '#783200',
-        'surface-dim': '#0c1324',
-        'on-primary-container': '#00285d',
-        'primary-fixed': '#d8e2ff',
-        'on-secondary': '#552100',
-        'border-glow': 'rgba(59, 130, 246, 0.2)',
-        'inverse-on-surface': '#293042',
-        'on-primary': '#002e6a',
-        'surface-deep': '#0c1324',
-        tertiary: '#ffb786',
-        error: '#ffb4ab',
-        'surface-tint': '#adc6ff',
-        'on-primary-fixed': '#001a42',
-        'tertiary-container': '#df7412',
-        'surface-container': '#181f31',
-        'surface-raised': '#151b2d',
-        'error-container': '#93000a',
-        'inverse-surface': '#dce2fa',
-        'on-tertiary-fixed': '#311400',
-        'secondary-fixed-dim': '#ffb690',
-        'text-muted': '#94a3b8',
-        primary: '#adc6ff',
-        'primary-fixed-dim': '#adc6ff',
-        'on-secondary-container': '#4a1c00',
-        'tertiary-fixed-dim': '#ffb786',
-        'primary-container': '#4d8eff',
-        'on-surface-variant': '#c2c6d6',
-        'tertiary-fixed': '#ffdcc6',
-        surface: '#0c1324',
-        'on-tertiary-fixed-variant': '#723600',
-        'on-error': '#690005',
-        'text-high': '#ffffff',
-        'outline-variant': '#424754',
-        'surface-container-lowest': '#070e1e',
-        'secondary-fixed': '#ffdbca',
-        'surface-container-low': '#141b2c',
-        'on-error-container': '#ffdad6',
-      },
-      borderRadius: {
-        DEFAULT: '0.25rem',
-        lg: '0.5rem',
-        xl: '0.75rem',
-        full: '9999px',
-      },
-      spacing: {
-        'max-width': '1440px',
-        margin: '40px',
-        xs: '8px',
-        md: '32px',
-        xl: '160px',
-        sm: '16px',
-        lg: '64px',
-        gutter: '24px',
-        base: '4px',
+        paper: { DEFAULT: '#FFFFFF', soft: '#F6F7F9', sink: '#EDEFF3' },
+        rule: { DEFAULT: '#E4E7EC', strong: '#CBD1DA' },
+        ink: { DEFAULT: '#0A0B0D', body: '#3C434E', muted: '#5B6471' },
+        // The accent is darkened from the logo orange so it passes as text.
+        hot: { DEFAULT: '#C2410C', bright: '#E35A12', amber: '#FF9243' },
+        tray: { DEFAULT: '#0A0D14', soft: '#121724' },
       },
       fontFamily: {
-        'hero-display': ['Geist', 'sans-serif'],
-        'label-caps': ['Geist', 'sans-serif'],
-        'section-title': ['Geist', 'sans-serif'],
-        'section-title-mobile': ['Geist', 'sans-serif'],
-        'heading-md': ['Geist', 'sans-serif'],
-        'body-lg': ['Geist', 'sans-serif'],
-        'hero-display-mobile': ['Geist', 'sans-serif'],
-        'body-sm': ['Geist', 'sans-serif'],
-        sans: ['Geist', 'sans-serif'],
+        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
       },
       fontSize: {
-        'hero-display': ['120px', { lineHeight: '1.1', letterSpacing: '-0.04em', fontWeight: '700' }],
-        'label-caps': ['12px', { lineHeight: '1', letterSpacing: '0.1em', fontWeight: '600' }],
-        'section-title': ['64px', { lineHeight: '1.2', letterSpacing: '-0.02em', fontWeight: '600' }],
-        'section-title-mobile': ['32px', { lineHeight: '1.2', fontWeight: '600' }],
-        'heading-md': ['32px', { lineHeight: '1.4', fontWeight: '500' }],
-        'body-lg': ['18px', { lineHeight: '1.6', fontWeight: '400' }],
-        'hero-display-mobile': ['56px', { lineHeight: '1.1', letterSpacing: '-0.02em', fontWeight: '700' }],
-        'body-sm': ['14px', { lineHeight: '1.5', fontWeight: '400' }],
+        micro: ['13px', { lineHeight: '1.4', letterSpacing: '0.02em' }],
+        small: ['15px', { lineHeight: '1.55' }],
+        body: ['17px', { lineHeight: '1.6' }],
+        lead: ['20px', { lineHeight: '1.5' }],
+        head: ['clamp(1.9rem, 1rem + 2.8vw, 3rem)', { lineHeight: '1.1', letterSpacing: '-0.03em' }],
+        hero: ['clamp(2.5rem, 1rem + 4.6vw, 4.5rem)', { lineHeight: '1.04', letterSpacing: '-0.04em' }],
       },
-      keyframes: {
-        float: {
-          '0%, 100%': { transform: 'translateY(0px)' },
-          '50%': { transform: 'translateY(-15px)' },
-        },
-        ambient: {
-          '0%, 100%': { transform: 'translate(0, 0)' },
-          '50%': { transform: 'translate(15px, -15px)' },
-        },
-      },
-      animation: {
-        float: 'float 6s ease-in-out infinite',
-        'float-delayed': 'float 8s ease-in-out infinite 2s',
-        ambient: 'ambient 12s ease-in-out infinite',
-      },
+      borderRadius: { DEFAULT: '10px', lg: '16px', xl: '24px' },
+      maxWidth: { shell: '1200px' },
     },
   },
   plugins: [],

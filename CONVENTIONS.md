@@ -1,23 +1,82 @@
-# Conversion conventions — Stitch → React (STRICT)
+# Conventions
 
-Source of truth: `E:\Utkarsh\website\stitch_utkarsh_soft_solutions_enterprise_portal\stitch_utkarsh_soft_solutions_enterprise_portal\<section>\code.html` (+ `screen.png` reference render).
+## Where things live
 
-## Prime directive
-PIXEL-FAITHFUL. Do NOT redesign, restyle, "improve", or modernize anything. Copy the markup structure and Tailwind classes from `code.html` verbatim (adapted to JSX). All colors/spacing/typography tokens already exist in `tailwind.config.js` (identical to the export config).
+- **Copy** goes in `src/config/content.ts`. Components read from it. Do not type
+  marketing text directly into a component.
+- **Contact details, links, nav** go in `src/config/company.ts`.
+- **Project URLs** go in `src/config/projects.ts`, keyed by the `key` field in
+  `content.ts`.
+- **Theme** lives in `tailwind.config.js` and the `:root` block of
+  `src/styles/globals.css`. Those two must agree.
 
-## Mechanical rules
-1. `class` → `className`; self-close `<img/>`, `<br/>`, `<input/>`; `style="a: b"` → `style={{a: 'b'}}`; strip HTML comments or convert to `{/* */}`.
-2. Drop from each section's `code.html`: `<script src=tailwind>`, the `tailwind.config` script block, font `<link>`s, `<body>` wrapper, the `.noise-overlay` div (rendered once globally in App), and any `<nav>` (Navbar is a separate layout component) unless the section IS the nav/footer.
-3. Section-specific `<style>` rules:
-   - If a class already exists in `src/styles/globals.css` with IDENTICAL rules (glass-card, border-glow, noise-overlay, grid-pattern, aurora, aurora-1/2, text-glow, btn-primary-hover, float/ambient keyframes) → use the global class, do not re-declare.
-   - If the section defines a DIFFERENT version of a shared class name, or its own custom classes → put them in a co-located `<SectionName>.css`, scoped under a wrapper class `sec-<kebab-name>` (e.g. `.sec-services .glass-card { ... }`). Add `sec-<kebab-name>` to the section's root element. Import the css file from the component.
-   - `animate-float`, `animate-float-delayed`, `animate-ambient` are Tailwind utilities now (configured) — use them directly.
-4. Remote images (`https://lh3.googleusercontent.com/...`): import from `src/lib/assets.ts` — use the `asset(url, localName)` helper entries already mapped there. Never hardcode the URL in the component.
-5. Local assets: `src/assets/images/{logo.png, founder-portrait.png, hero-visualization.png, enterprise-illustration.png}` — import via ES imports.
-6. Links: nav/social/CTA links use `siteConfig` from `src/lib/site-config.ts`. Section root elements get an `id` for anchor navigation: home, about (trust/why-choose-us area), services, projects, technology, industries, process, founder, testimonials, contact.
-7. Inline `<script>` behaviors (e.g. mouse-glow on .glass-card) → use the shared hook `useMouseGlow()` from `src/hooks/useMouseGlow.ts` (already implemented; call it once in the section component if the section's script used the glass-card mouse tracking).
-8. Every `<img>` keeps its exact alt text (or gets a descriptive one if missing). Non-hero images get `loading="lazy"`.
-9. Component per section: `src/components/sections/<Name>.tsx`, default export, no props. TypeScript strict — no `any`, no unused vars.
-10. Text content: copy verbatim. Do not rewrite copy.
-11. Buttons/links that are pure UI in the design ("Get Started", "View Projects") become `<a>` to the matching anchor (`#contact`, `#projects`) with the same classes.
-12. Framer Motion: ONLY a subtle fade/slide-in on section entry is allowed (`motion.section` with `initial={{opacity: 0, y: 24}} whileInView={{opacity: 1, y: 0}} viewport={{once: true, margin: '-80px'}} transition={{duration: 0.6}}`). Nothing else. Never animate individual design elements beyond what the export's CSS already does.
+## Styling
+
+- Component classes (`.btn`, `.card`, `.link`, `.tag`, `.eyebrow`, the band
+  surfaces) are defined once in `src/styles/globals.css`, inside
+  `@layer components`. The layer matters: Tailwind emits utilities after it, so
+  `hidden sm:inline-flex` on a `.btn` still works. Declared outside the layer
+  they win the cascade and silently break call sites.
+- There are no per-section stylesheets. An earlier version redefined
+  `.glass-card` in nine of them with slightly different values, which fought
+  through import order and added nothing.
+- One easing curve and one duration for every transition: `--ease-ui` and
+  `--dur`. Do not introduce new ones per component.
+
+## Surfaces
+
+The site has one surface, defined in `src/styles/globals.css`:
+
+| Token | Use |
+| --- | --- |
+| `--paper` | page background |
+| `--paper-card` | cards, inputs, buttons with a border |
+| `--paper-sunken` | client strip and footer, a tonal step only |
+| `--paper-line` | hairlines between sections and rows |
+
+There are no dark sections. If a section needs to feel distinct, change its
+layout, its rhythm, or its rule placement, not its background.
+
+Sections use the `.section` class for the top hairline and vertical padding,
+and `.shell` for the max width and gutters. Each section differs in layout:
+Services is an uneven numbered grid, Projects a three-column ruled list,
+Engagements three cards, Industries a two-column list, Process a numbered grid,
+Stack a definition list, FAQ an accordion. Adding another
+centred-header-plus-card-grid section is the thing to avoid.
+
+## Page order
+
+Taken from how the highest-ranked firms on the software development directories
+structure a homepage:
+
+1. Hero, what we do and for whom
+2. Client strip, who it was for
+3. About
+4. Services, numbered, each with sub-capabilities
+5. Work, case studies with the problem and what was built
+6. Engagements, how to start and what it costs
+7. Process
+8. Sectors
+9. Stack
+10. FAQ, the objections answered before the first call
+11. Founder
+12. Contact
+
+The sections that did not exist before this research are Engagements, Stack and
+FAQ. Those are the questions a buyer has that the old site left unanswered.
+
+## Content rules
+
+Claims on the site have to be true and checkable. No invented testimonials,
+ratings, client counts, or uptime percentages. Where we have not done something,
+say so: the Sectors list marks only the sectors we have actually shipped in, and
+confidential projects are shown without a link rather than linking nowhere.
+
+See the Design rules section of `README.md` for the full list of what not to add.
+
+## Accessibility
+
+- Every interactive element keeps a visible `:focus-visible` outline.
+- Icons are decorative and marked `aria-hidden`; the label is always text.
+- Body copy holds at least 4.5:1 contrast on both surfaces.
+- `prefers-reduced-motion` disables transitions and smooth scrolling.

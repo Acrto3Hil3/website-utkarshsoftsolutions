@@ -14,12 +14,24 @@ import fs from 'node:fs'
 import type { ServerResponse } from 'node:http'
 import { fileURLToPath } from 'node:url'
 import { handleContact } from './core/contact'
+import { handleChat, sseFrames } from './core/chat'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const app = express()
 
 app.use(express.json({ limit: '100kb' }))
 app.disable('x-powered-by')
+
+/* Behind a reverse proxy (the nginx.conf in this repo, or any PaaS router),
+   every request arrives from the proxy's address, so `req.ip` is the proxy and
+   the chat rate limit would apply to the whole site at once rather than per
+   visitor. Set TRUST_PROXY to the number of proxies in front of this server
+   (1 for the nginx.conf here) and Express reads the client address from
+   X-Forwarded-For instead. Left unset when the server is exposed directly:
+   X-Forwarded-For is client-controlled, so trusting it without a proxy in
+   front lets a caller spoof an address and walk past the limit. */
+const trustProxy = process.env.TRUST_PROXY
+if (trustProxy) app.set('trust proxy', Number(trustProxy) || trustProxy)
 
 // --- API -------------------------------------------------------------
 app.get('/api/health', (_req, res) => {
@@ -34,6 +46,36 @@ app.post('/api/contact', async (req, res) => {
     console.error('Unhandled /api/contact error:', err)
     res.status(500).json({ error: 'Internal server error' })
   }
+})
+
+/**
+ * Chat assistant. Streams the answer as server-sent events so the first words
+ * appear while the rest is still being written.
+ */
+app.post('/api/chat', async (req, res) => {
+  const ip = (req.ip ?? req.socket.remoteAddress ?? 'unknown') as string
+  const abort = new AbortController()
+  res.on('close', () => abort.abort())
+
+  const result = handleChat(req.body, ip, abort.signal)
+  if ('error' in result) {
+    res.status(result.status).json({ error: result.error })
+    return
+  }
+
+  res.writeHead(200, {
+    'Content-Type': 'text/event-stream',
+    'Cache-Control': 'no-cache, no-transform',
+    Connection: 'keep-alive',
+    // Nginx buffers proxied responses by default, which would hold the whole
+    // answer back until it finished. See nginx.conf.
+    'X-Accel-Buffering': 'no',
+  })
+  for await (const frame of sseFrames(result.stream)) {
+    if (res.writableEnded) break
+    res.write(frame)
+  }
+  res.end()
 })
 
 // --- Static SPA (production) ------------------------------------------
@@ -64,5 +106,14 @@ app.listen(port, () => {
   console.log(`  email:   ${process.env.RESEND_API_KEY ? 'Resend configured' : 'NOT configured (set RESEND_API_KEY)'}`)
   console.log(
     `  AI:      ${process.env.ANTHROPIC_API_KEY ? 'Anthropic' : process.env.OPENAI_API_KEY ? 'OpenAI' : 'disabled (rule-based classification)'}`,
+  )
+  console.log(
+    `  chat:    ${
+      String(process.env.ENABLE_CHAT_ASSISTANT ?? 'true').toLowerCase() === 'false'
+        ? 'switched off (ENABLE_CHAT_ASSISTANT=false)'
+        : process.env.ANTHROPIC_API_KEY
+          ? `Claude, ${process.env.ANTHROPIC_CHAT_MODEL ?? 'claude-haiku-4-5'}`
+          : 'NOT configured (set ANTHROPIC_API_KEY)'
+    }`,
   )
 })
