@@ -1,0 +1,13 @@
+{
+  "web-development": { "price": "", "timeline": "", "terms": "" },
+  "mobile-apps": { "price": "", "timeline": "", "terms": "" },
+  "custom-software": { "price": "", "timeline": "", "terms": "" },
+  "erp-crm": { "price": "", "timeline": "", "terms": "" },
+  "inventory": { "price": "", "timeline": "", "terms": "" },
+  "e-commerce": { "price": "", "timeline": "", "terms": "" },
+  "hrms-payroll": { "price": "", "timeline": "", "terms": "" },
+  "ai-integrations": { "price": "", "timeline": "", "terms": "" },
+  "whatsapp-automation": { "price": "", "timeline": "", "terms": "" },
+  "cloud-deployment": { "price": "", "timeline": "", "terms": "" },
+  "maintenance-support": { "price": "", "timeline": "", "terms": "" }
+}

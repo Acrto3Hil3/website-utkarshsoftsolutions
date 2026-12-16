@@ -1,70 +1,83 @@
-import { lazy, Suspense, useEffect } from 'react'
-import { Routes, Route, Navigate } from 'react-router-dom'
-import Navbar from './components/layout/Navbar'
-import Hero from './components/sections/Hero'
-import { useMouseGlow } from './hooks/useMouseGlow'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import { chapters, CONTACT, type Panel } from './story'
+import { Director } from './film/director'
+import { Opening, Scenes } from './components/Scenes'
+import { Transport } from './components/Transport'
+import { Overlay } from './components/Overlay'
+import { SiteHeader } from './components/SiteHeader'
+import { SitePages } from './site/Pages'
+import './site/film.css'
+import './site/pages.css'
 
-/**
- * When the page is opened directly on an #anchor URL, the lazy-loaded
- * sections mount after the browser's initial hash-scroll, shifting layout.
- * Re-scroll to the target once the sections have settled.
- */
-function useHashScrollFix() {
+function Film() {
+  const stage = useRef<HTMLDivElement>(null)
+  const [director] = useState(() => new Director())
+  const [current, setCurrent] = useState(0)
+  const [panel, setPanel] = useState<Panel | null>(null)
+
+  useLayoutEffect(() => {
+    document.title = 'Utkarsh Soft Solutions — Engineering Digital Experiences'
+    if (!location.hash) window.scrollTo(0, 0)
+    return director.mount(stage.current!, { current: setCurrent })
+  }, [director])
+
   useEffect(() => {
-    const { hash } = window.location
-    if (!hash) return
-    const t = setTimeout(() => {
-      document.getElementById(hash.slice(1))?.scrollIntoView()
-    }, 500)
-    return () => clearTimeout(t)
-  }, [])
-}
+    const onKey = (e: KeyboardEvent) => {
+      if (panel || document.querySelector('dialog[open], .more-links') || e.altKey || e.ctrlKey || e.metaKey || e.defaultPrevented) return
+      const target = e.target instanceof Element ? e.target : null
+      if (target?.matches('input, select, textarea, [contenteditable]')) return
+      const keys: Record<string, number> = {
+        ArrowRight: 1, ArrowDown: 1, PageDown: 1,
+        ArrowLeft: -1, ArrowUp: -1, PageUp: -1,
+      }
+      if (keys[e.key]) {
+        e.preventDefault()
+        director.advance(keys[e.key])
+      } else if (e.key === 'Home' || e.key === 'End') {
+        e.preventDefault()
+        director.go(e.key === 'Home' ? 0 : CONTACT)
+      } else if (e.key === ' ' && !target?.closest('button, a')) {
+        e.preventDefault()
+        director.advance(e.shiftKey ? -1 : 1)
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [director, panel])
 
-// Below-the-fold sections are code-split and loaded lazily.
-const TrustOverview = lazy(() => import('./components/sections/TrustOverview'))
-const Services = lazy(() => import('./components/sections/Services'))
-const WhyChooseUs = lazy(() => import('./components/sections/WhyChooseUs'))
-const Projects = lazy(() => import('./components/sections/Projects'))
-const Technology = lazy(() => import('./components/sections/Technology'))
-const Industries = lazy(() => import('./components/sections/Industries'))
-const Process = lazy(() => import('./components/sections/Process'))
-const Founder = lazy(() => import('./components/sections/Founder'))
-const Testimonials = lazy(() => import('./components/sections/Testimonials'))
-const ContactFooter = lazy(() => import('./components/sections/ContactFooter'))
+  const open = useCallback((value: Panel) => {
+    director.lock(true)
+    setPanel(value)
+  }, [director])
+  const shots = useMemo(() => <Scenes go={index => director.go(index)} open={open} />, [director, open])
+  const close = () => {
+    director.lock(false)
+    setPanel(null)
+  }
 
-function HomePage() {
-  useMouseGlow()
-  useHashScrollFix()
   return (
     <>
-      <div className="noise-overlay" aria-hidden="true" />
-      <Navbar />
-      <main>
-        <Hero />
-        <Suspense fallback={null}>
-          <TrustOverview />
-          <Services />
-          <WhyChooseUs />
-          <Projects />
-          <Technology />
-          <Industries />
-          <Process />
-          <Founder />
-          <Testimonials />
-        </Suspense>
-      </main>
-      <Suspense fallback={null}>
-        <ContactFooter />
-      </Suspense>
+      <div className="scroll-track" aria-hidden="true" style={{ height: `calc(${(chapters.length - 1) * 100}svh + 100dvh)` }} />
+      <div className="cinema fixed inset-0 isolate overflow-hidden" ref={stage}>
+        <SiteHeader home={() => director.go(0)} onMenu={active => director.lock(active)} />
+        <main className="h-full" aria-label="Utkarsh Soft Solutions film">
+          <p className="sr-only" aria-live="polite">Scene {current + 1} of {chapters.length}: {chapters[current].title}. Use the arrow keys to change scenes.</p>
+          {shots}
+        </main>
+        <canvas className="particles absolute inset-0 size-full pointer-events-none" aria-hidden="true" />
+        <Transport director={director} current={current} />
+      </div>
+      {panel && <Overlay panel={panel} close={close} />}
     </>
   )
 }
 
 export default function App() {
-  return (
+  return <BrowserRouter>
     <Routes>
-      <Route path="/" element={<HomePage />} />
-      <Route path="*" element={<Navigate to="/" replace />} />
+      <Route path="/" element={<Opening><Film /></Opening>} />
+      <Route path="*" element={<SitePages />} />
     </Routes>
-  )
+  </BrowserRouter>
 }

@@ -1,16 +1,13 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import { BrowserRouter } from 'react-router-dom'
-import App from './App'
-import { initAnalytics } from './lib/analytics'
-import './styles/globals.css'
+import './index.css'
+import App from './App.tsx'
+import { recoverImage } from './film/media'
 
-initAnalytics()
-
-createRoot(document.getElementById('root')!).render(
+const root = document.getElementById('root')!
+root.addEventListener('error', recoverImage, true)
+createRoot(root).render(
   <StrictMode>
-    <BrowserRouter>
-      <App />
-    </BrowserRouter>
+    <App />
   </StrictMode>,
 )

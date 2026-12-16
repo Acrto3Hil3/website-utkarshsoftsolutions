@@ -1,0 +1,35 @@
+/* One shared rig for the film, the service directory and the individual pages. */
+.service-art {position:absolute;inset:0;pointer-events:none;color:var(--tone,var(--accent));}
+.art-image {position:relative;width:100%;height:100%;background-position:center;background-size:contain;background-repeat:no-repeat;animation:levitate 6s ease-in-out infinite alternate;}
+.art-image svg,.art-image img,.sculpture .art-image img,.cinema .service .art-image img {width:100%;height:100%;position:absolute;inset:0;object-fit:contain;animation:none;mask-image:none;mix-blend-mode:normal;}
+.art-image img {opacity:0;transition:opacity .38s;}
+.art-image img[data-ready] {opacity:1;}
+.sculpture .service-art {animation:appear .48s cubic-bezier(.27,.67,.21,1) both;mask-image:radial-gradient(ellipse 64% 59%,black 58%,transparent 88%);}
+.image-hero .service-art {inset:-4%;}
+.art-image svg {overflow:visible;}
+.art-image path {stroke:#ecf7ff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:8 103;animation:signal 3.65s cubic-bezier(.28,.1,.19,.97) infinite backwards;}
+.art-image .glimmer {animation:glimmer 3s ease-in-out infinite backwards;}
+.art-mobile .art-image {animation:tilt-mobile 5.8s ease-in-out infinite alternate;}
+.art-mobile .tap-wave {transform-origin:336px 309px;animation:tap-wave 3s ease-out infinite;}
+.art-software .art-image {animation:suspend 6.1s ease-in-out infinite alternate;}
+.art-enterprise path:first-of-type,.art-care path:first-of-type,.art-payroll path {stroke:#fff7cb;stroke-width:3.3;stroke-dasharray:21 110;}
+.art-enterprise .art-image {animation:tilt-chart 6s ease-in-out alternate infinite;}
+.art-ai .art-image {animation:spin 70s linear infinite;}
+.art-ai .art-image path {stroke:#b6ffea;stroke-dasharray:15 108;animation-duration:2.5s;}
+.art-dialogue path {stroke:#dbfff1;stroke-width:2.5;}
+.art-commerce .scan {stroke:#fff4d4;stroke-width:2.5;stroke-dasharray:none;animation:scan-carton 3.2s ease-in-out infinite;}
+.art-cloud path,.art-web path {stroke:#aee1ff;stroke-width:2;animation-duration:3.3s;}
+.art-care path:first-of-type {animation-duration:2.45s;}
+.art-store .art-image,.art-payroll .art-image {animation:swing 5.3s ease-in-out infinite alternate;}
+.art-store path {animation-duration:2.8s;stroke:#fff5d4;}
+@keyframes levitate {from{transform:translateY(1.6%) rotate(-1deg) scale(.99)}to{transform:translateY(-1.6%) rotate(1deg) scale(1.028)}}
+@keyframes suspend {0%{transform:rotate(-4deg) translateX(-1.5%)}100%{transform:rotate(5deg) translateX(1.5%) scale(1.025)}}
+@keyframes tilt-mobile {from{transform:perspective(900px) rotateY(-8deg) rotateZ(-2deg)}to{transform:perspective(900px) rotateY(9deg) rotateZ(3deg) scale(1.02)}}
+@keyframes swing {from{transform:translateY(-1.4%) rotate(-2deg)}to{transform:translateY(1.4%) rotate(3deg)}}
+@keyframes tilt-chart {from{transform:perspective(950px) rotateX(9deg) translateY(1%)}to{transform:perspective(950px) rotateX(-6deg) translateY(-2%)}}
+@keyframes signal {0%{stroke-dashoffset:12;opacity:0}15%,46%{opacity:.96}66%,100%{stroke-dashoffset:-100;opacity:0}}
+@keyframes glimmer {0%,65%,100%{opacity:0;transform:scale(.3)}25%{opacity:.98;transform:scale(1.12)}}
+@keyframes tap-wave {0%,12%{opacity:0;transform:scale(.03)}24%{opacity:1}53%,100%{opacity:0;transform:scale(1.05)}}
+@keyframes scan-carton {0%,76%,100%{opacity:0;transform:translateY(-6%)}12%{opacity:.85}39%{opacity:.85;transform:translateY(19%)}66%{opacity:0;transform:translateY(22%)}}
+.cinema[data-held] .service-art :is(.art-image, path, .glimmer,.tap-wave) {animation-play-state:paused;}
+@media (prefers-reduced-motion:reduce) {.art-image svg{display:none}.art-image{animation:none;}}

@@ -1,0 +1,32 @@
+/* The sun, horizon and corporate artwork are shared with the closing shots. */
+@property --rise {syntax:'<number>';inherits:true;initial-value:1;}
+.opening {position:absolute;inset:0;z-index:7;background:#030613;touch-action:pan-x pinch-zoom;--duration:2.72s;}
+.opening-sky {position:absolute;inset:0;overflow:hidden;background:#010513;transform-origin:50% 68%;animation:dawn-camera var(--duration) both;}
+.opening-sky .scenery {opacity:.74;mask-image:linear-gradient(black 18%,transparent 73%);}
+.opening-sky .scenery-frame {animation:none;}
+.opening .earth.daybreak {top:69%;width:max(106vw,181svh);mask-image:none;transform:none;}
+.opening .sunrise {--diameter:min(11.3svh,18vw);animation:sun-up 1.56s cubic-bezier(.36,.06,.32,1) both;}
+.opening .sun-disc,.opening .sunrise::before,.opening .sunrise::after,.opening .sun-flare,.opening .sun-reflection {will-change:transform,opacity;}
+@keyframes sun-up {from{--rise:.095}to{--rise:1}}
+@keyframes dawn-camera {0%,72%{opacity:1;animation-timing-function:cubic-bezier(.54,.03,.23,1)}97%,100%{opacity:0;transform:scale(1.15)}}
+.opening-lockup {position:absolute;left:50%;top:39%;translate:-50% -50%;width:min(80vw,69svh,636px);aspect-ratio:554/118;}
+.opening-name {width:100%;height:100%;animation:name-rise var(--duration) both;}
+.opening-name img {width:100%;height:100%;}
+@keyframes name-rise {
+  0% {opacity:0;translate:0 10svh;scale:.95;animation-timing-function:cubic-bezier(.22,.68,.19,1);}
+  39%,65% {opacity:1;translate:0;scale:1;}
+  85%,100% {opacity:0;visibility:hidden;translate:0 -1svh;scale:1;}
+}
+.signature .film-plate::after {content:'';position:absolute;translate:-50% -50%;pointer-events:none;background:radial-gradient(ellipse 47% 1.35%,#fff6cc,transparent),radial-gradient(ellipse 12% 29%,#fff1b3, #ff7b20a6 17%,transparent 70%);animation:edge-light .96s ease-out both;}
+@keyframes edge-light {0%,100%{opacity:0;scale:.12}31%{opacity:1;scale:1}}
+html:has(.cinema[data-opening]) {overflow:hidden;}
+/* The entrance starts on mount, never on a timer shared with the sunrise. */
+.cinema > :is(.masthead,main,.particles,.transport) {transition:opacity .36s ease-out;}
+.hero-visual {transition:scale .83s cubic-bezier(.18,.73,.23,1),rotate .83s cubic-bezier(.18,.73,.23,1);}
+.hero-layout {transition:opacity .46s .1s ease-out,translate .46s .1s ease-out;}
+@starting-style {
+  .cinema > :is(.masthead,main,.particles,.transport) {opacity:0;}
+  .hero-visual {scale:.8;rotate:-8deg;}
+  .hero-layout {opacity:0;translate:0 10px;}
+}
+@media (prefers-reduced-motion:reduce) {.opening {display:none;}}

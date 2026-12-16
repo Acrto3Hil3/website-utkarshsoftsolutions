@@ -1,0 +1,89 @@
+/* The distant camera has its own travel, independent of the foreground. */
+.scenery {
+  --focus:70%; --level:53%; --move:glide-in; --speed:10s;
+  position:absolute;inset:0;pointer-events:none;overflow:hidden;container-type:size;
+  opacity:.66;color:var(--tone,var(--accent));
+}
+.scenery-frame {
+  position:absolute;left:var(--focus);top:var(--level);width:max(100cqw,150cqh);aspect-ratio:1.5;
+  translate:calc(-1 * var(--focus)) calc(-1 * var(--level));background-size:cover;
+  scale:calc(1.07 + var(--d) * .14);animation:var(--move) var(--speed) ease-in-out infinite alternate;
+}
+.scenery-frame img,.scenery-frame svg {position:absolute;inset:0;width:100%;height:100%;}
+.scenery-frame img {opacity:0;transition:opacity .42s;}
+.scenery-frame img[data-ready] {opacity:1;}
+.shot[data-visible] .scenery-frame,.shot[data-visible] .scenery-frame svg {will-change:transform;}
+.cinema[data-efficient] .scenery-frame svg {display:none;}
+.scenery-frame path {stroke:currentColor;stroke-width:1.15;stroke-dasharray:9 102;stroke-linecap:round;animation:relay-light 4.8s cubic-bezier(.4,.12,.25,1) infinite;}
+.scenery-frame path:nth-child(2) {animation-delay:-1.8s;stroke:#fff;stroke-width:.75;}
+.scenery-frame path:nth-child(3) {animation-delay:-3.1s;animation-direction:reverse;}
+.scenery::after {content:'';position:absolute;inset:0;background:linear-gradient(90deg,#030715bd, #030715af 30%, transparent 65%),radial-gradient(ellipse 27% 39% at 71% 50%, #030513ee 10%, transparent);}
+@keyframes relay-light {0%{opacity:0;stroke-dashoffset:10}13%,49%{opacity:.98}74%,100%{opacity:0;stroke-dashoffset:-100}}
+@keyframes glide-in {from{transform:translate3d(calc(var(--mx)*14px),calc(var(--my)*9px),0)}to{transform:translate3d(calc(-4% + var(--mx)*14px),calc(-2% + var(--my)*9px),0) scale(1.17)}}
+@keyframes glide-out {from{transform:translate3d(3%,2%,0) scale(1.18)}to{transform:translate3d(calc(var(--mx)*16px),calc(var(--my)*10px),0)}}
+@keyframes arc-in {from{transform:scale(1.09) rotate(-3deg)}to{transform:translate3d(-2%,1%,0) scale(1.22) rotate(4deg)}}
+@keyframes climb {from{transform:translate3d(-1%,-4%,0) scale(1.11)}to{transform:translate3d(2%,4%,0) scale(1.16)}}
+@keyframes sidestep {from{transform:translate3d(-5%,1%,0) scale(1.12)}to{transform:translate3d(5%,-1%,0) scale(1.13)}}
+.scenery-planes {--focus:80%;--level:63%;--speed:7s;}
+.scenery-frequency {--move:glide-out;--focus:74%;--speed:6.8s;}
+.scenery-district {--move:climb;--level:66%;--focus:83%;}
+.scenery-network {--move:arc-in;--speed:11s;}
+.scenery-synapse {--move:sidestep;--speed:8s;--focus:88%;}
+.scenery-dispatch {--focus:79%;--speed:5.9s;}
+.scenery-arcade {--move:glide-out;--focus:82%;--speed:8.5s;}
+.scenery-stratus {--move:sidestep;--speed:13s;--focus:84%;--level:68%;opacity:.71;}
+.scenery-mechanics,.scenery-draft {--move:arc-in;--speed:9s;--focus:78%;}
+.scenery-facets {--move:glide-out;--speed:11s;--focus:84%;}
+.scenery-routes {--move:climb;--speed:9s;--focus:85%;}
+.scenery-vellum,.scenery-lattice {--level:81%;--focus:77%;--move:sidestep;--speed:12s;}
+.scenery-ether {--focus:50%;--level:50%;--speed:22s;--move:arc-in;}
+.hero .scenery {opacity:.31;}
+.hero .scenery::after {background:linear-gradient(90deg,#04081acc 9%,transparent 65%);}
+.shot .scenery-frequency {opacity:.51;}
+.shot .scenery-synapse {opacity:.56;}
+.ideas .scenery {opacity:.44;--move:glide-out;}
+.ideas .scenery::after,.signature .scenery::after,.opening .scenery::after {display:none;}
+.shot.signature .scenery {opacity:.67;}
+.project .scenery {opacity:.58;}
+.project:has(.product-camera) .scenery::after {background:linear-gradient(90deg,#030614db 12%,transparent 61%);}
+.project:has(.scenery) .ambient {opacity:.64;}
+.service .film-plate {animation:environment-focus 11s ease-in-out infinite alternate;}
+.relay .film-plate {animation:field-tilt 10s ease-in-out infinite alternate;}
+.ascent .film-plate {animation-duration:16s;}
+.cinema .feedback .earth {animation:field-tilt 15s ease-in-out infinite alternate;}
+.daybreak .sun-flare {animation:solar-glint 5s ease-in-out infinite alternate;}
+@keyframes environment-focus {to{scale:1.12;}}
+@keyframes field-tilt {from{scale:1.05;rotate:-2deg}to{scale:1.12;rotate:3deg}}
+@keyframes solar-glint {to{scale:.86 1.23;}}
+.cinema[data-held] :is(.scenery-frame,.scenery-frame path,.film-plate,.earth,.sun-flare) {animation-play-state:paused;}
+
+/* The same art direction carries through to the service directory and detail pages. */
+.pages main {isolation:isolate;}
+.pages .scenery {width:100vw;height:clamp(480px,50vw,850px);inset:0 auto auto 50%;translate:-50% 0;z-index:-1;opacity:.49;mask-image:linear-gradient(transparent,black 17%,black 65%,transparent);}
+.pages main>.scenery {opacity:.34;}
+.service-environment {position:absolute;inset:0 auto 0 50%;width:100vw;translate:-50% 0;z-index:-1;pointer-events:none;}
+@media (min-width:701px) {
+  .pages .service-environment .scenery {position:sticky;inset:var(--header-size) auto auto;translate:none;}
+}
+.pages .service-directory .scenery {height:clamp(510px,83svh,880px);mask-image:linear-gradient(transparent,black 17%,black 51%,#0005 80%,transparent);}
+.pages .scenery::after {background:linear-gradient(90deg,#040815ed 18%,#040815a8 44%,transparent 75%),radial-gradient(ellipse 21% 46% at 74% 50%,#040815bd 12%,transparent);}
+.pages .scenery {animation:scenery-in .6s ease-out backwards;}
+@keyframes scenery-in {from{opacity:.06;}}
+@media (max-aspect-ratio:1/1) {
+  .shot:is(.project,.service) .scenery {height:65%;}
+  .shot:is(.project,.service) .scenery::after {background:linear-gradient(transparent 42%,#030713 96%),radial-gradient(ellipse 41% 35% at 50% 47%,#040815c4,transparent);}
+  .hero .scenery {opacity:.27;}
+  .scenery-ether {--move:glide-in;}
+  .ideas .scenery {--focus:54%;}
+}
+@media (max-width:700px) {
+  .pages .service-directory .scenery {height:clamp(235px,65vw,320px);opacity:.4;}
+  .pages .service-detail .scenery {top:13%;height:57vw;min-height:390px;}
+  .pages .price-page .scenery {height:335px;opacity:.26;}
+  .pages .scenery::after {background:linear-gradient(90deg,#040815bd,transparent 80%);}
+}
+@media (prefers-reduced-motion:reduce) {
+  .scenery-frame,.scenery-frame path {animation:none;}
+  .scenery-frame svg {display:none;}
+  .scenery-frame img {transition:none;}
+}

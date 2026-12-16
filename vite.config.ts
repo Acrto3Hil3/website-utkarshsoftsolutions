@@ -1,14 +1,35 @@
-import { defineConfig } from 'vite'
+import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
+import tailwindcss from '@tailwindcss/vite'
 
 // https://vite.dev/config/
-export default defineConfig({
-  plugins: [react()],
-  server: {
-    // In development, run `npm run dev:api` alongside `npm run dev`;
-    // the SPA proxies API calls to the Express server.
-    proxy: {
-      '/api': 'http://localhost:3000',
+export default defineConfig(async ({ mode }) => {
+  const plugins = [react(), tailwindcss()];
+  try {
+    // @ts-ignore
+    const m = await import('./.vite-source-tags.js');
+    plugins.push(m.sourceTags());
+  } catch {}
+
+  const env = loadEnv(mode, process.cwd(), ['VITE_', 'NEXT_PUBLIC_']);
+  const processEnvDefines: Record<string, string> = {};
+  for (const [key, value] of Object.entries(env)) {
+    processEnvDefines[`process.env.${key}`] = JSON.stringify(value);
+  }
+
+  return {
+    plugins,
+    build: {
+      rollupOptions: {
+        output: {
+          manualChunks(id: string) {
+            if (id.includes('/src/assets/preview/')) return 'film-posters'
+          },
+        },
+      },
     },
-  },
+    server: { host: true, allowedHosts: true as const },
+    envPrefix: ['VITE_', 'NEXT_PUBLIC_'],
+    define: processEnvDefines,
+  };
 })
