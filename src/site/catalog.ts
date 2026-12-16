@@ -225,3 +225,28 @@ export const moreFaqs: Question[] = [
   ['What is MICHI?', 'MICHI is a local-first developer tool for VS Code and the terminal. It records project decisions and prepares task briefs for your existing AI coding agent.'],
   ['Where can I find client feedback?', 'The testimonials page links to Google search. No review feed, ratings or customer quotes are currently published on this site.'],
 ]
+
+// Names people actually type into Google, used for page titles and the Ludhiana page.
+export const searchNames: Record<string, string> = {
+  'web-development': 'Website Development', 'mobile-apps': 'Android & Mobile App Development',
+  'custom-software': 'Custom Software Development', 'erp-crm': 'ERP & CRM Software',
+  'inventory': 'Inventory Management Software', 'e-commerce': 'E-commerce Website Development',
+  'hrms-payroll': 'HRMS & Payroll Software', 'ai-integrations': 'AI Automation & Integrations',
+  'whatsapp-automation': 'WhatsApp Automation', 'cloud-deployment': 'Cloud Deployment & Hosting',
+  'maintenance-support': 'Software Maintenance & Support',
+  'billing-gst': 'Billing & GST Software', 'udhaari-khata': 'Udhaari & Khata Software',
+  'seo-google-ads': 'SEO & Google Ads Services',
+}
+export const ludhianaFaq: Question[] = [
+  ['Are you a software company in Ludhiana?', 'Yes. Utkarsh Soft Solutions is based in Ludhiana, Punjab, and works with businesses in Ludhiana, across Punjab and the rest of India.'],
+  ['How much does a website or software project cost in Ludhiana?', 'It depends on scope. A business website, an e-commerce store and a full ERP are very different amounts of work. We give a fixed written quote after a short conversation about what you need.'],
+  ['Can you automate WhatsApp for my business?', 'Yes. We set up WhatsApp Business automation that answers common enquiries, collects order details and hands the chat to you when a person is needed.'],
+  ['What is business automation?', 'Replacing repeated manual work, such as re-typing orders, sending reminders, updating stock or preparing reports, with software that does it for you. We often combine it with AI for reading documents and answering questions.'],
+  ['Do you build custom software or sell ready-made software?', 'We build custom software around how your business works, including ERP, CRM, inventory, billing, HRMS and payroll, and we hand over the source code.'],
+  ['Do you support the software after launch?', 'Yes. We offer maintenance and support plans for fixes, updates, hosting and new features.'],
+]
+// Title and description for a service page, shared by the app and the build's static HTML.
+export const serviceHead = (s: Service) => ({
+  title: `${searchNames[s.id] ?? s.name} in Ludhiana | Utkarsh Soft Solutions`,
+  description: `${s.intro} ${searchNames[s.id] ?? s.name} by Utkarsh Soft Solutions, Ludhiana, Punjab.`,
+})

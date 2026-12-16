@@ -7,7 +7,7 @@ import { Backdrop } from '../components/Backdrop'
 import { Overlay } from '../components/Overlay'
 import { warmFrame } from '../film/media'
 import { email, linkedin, michi, phone, projects, two, type Panel } from '../story'
-import { approach, cases, extraLinks, moreFaqs, offerings, pricingFaqs, primaryLinks, socials, type Question, type ProjectRecord, type Service } from './catalog'
+import { approach, cases, extraLinks, ludhianaFaq, moreFaqs, offerings, pricingFaqs, primaryLinks, searchNames, serviceHead, socials, type Question, type ProjectRecord, type Service } from './catalog'
 import packageTerms from './package-terms.json'
 import { articles } from './articles'
 import { Enquiry } from './Enquiry'
@@ -381,25 +381,6 @@ function Legal({ privacy }: { privacy?: boolean }) {
     <div className="prose">{content.map(([title,text]) => <section key={title}><h2>{title}</h2><p>{text}</p></section>)}<a className="sub-action" href={mail}>{email} <ArrowUpRight /></a></div>
   </div>
 }
-// Names people actually type into Google, used for page titles and the Ludhiana page.
-const searchNames: Record<string, string> = {
-  'web-development': 'Website Development', 'mobile-apps': 'Android & Mobile App Development',
-  'custom-software': 'Custom Software Development', 'erp-crm': 'ERP & CRM Software',
-  'inventory': 'Inventory Management Software', 'e-commerce': 'E-commerce Website Development',
-  'hrms-payroll': 'HRMS & Payroll Software', 'ai-integrations': 'AI Automation & Integrations',
-  'whatsapp-automation': 'WhatsApp Automation', 'cloud-deployment': 'Cloud Deployment & Hosting',
-  'maintenance-support': 'Software Maintenance & Support',
-  'billing-gst': 'Billing & GST Software', 'udhaari-khata': 'Udhaari & Khata Software',
-  'seo-google-ads': 'SEO & Google Ads Services',
-}
-const ludhianaFaq: Question[] = [
-  ['Are you a software company in Ludhiana?', 'Yes. Utkarsh Soft Solutions is based in Ludhiana, Punjab, and works with businesses in Ludhiana, across Punjab and the rest of India.'],
-  ['How much does a website or software project cost in Ludhiana?', 'It depends on scope. A business website, an e-commerce store and a full ERP are very different amounts of work. We give a fixed written quote after a short conversation about what you need.'],
-  ['Can you automate WhatsApp for my business?', 'Yes. We set up WhatsApp Business automation that answers common enquiries, collects order details and hands the chat to you when a person is needed.'],
-  ['What is business automation?', 'Replacing repeated manual work, such as re-typing orders, sending reminders, updating stock or preparing reports, with software that does it for you. We often combine it with AI for reading documents and answering questions.'],
-  ['Do you build custom software or sell ready-made software?', 'We build custom software around how your business works, including ERP, CRM, inventory, billing, HRMS and payroll, and we hand over the source code.'],
-  ['Do you support the software after launch?', 'Yes. We offer maintenance and support plans for fixes, updates, hosting and new features.'],
-]
 function Ludhiana() {
   return <div className="wrap service-detail">
     <ImageHero label={<Eyebrow>Ludhiana, Punjab</Eyebrow>} title={<>Software Company <span className="ice">in Ludhiana</span></>}
@@ -443,12 +424,12 @@ export function SitePages() {
     else window.scrollTo(0, 0)
     const title = document.querySelector('.pages h1')?.textContent?.replace(/\.$/, '')
     const service = offerings.find(s => pathname === `/services/${s.id}`)
-    document.title = service ? `${searchNames[service.id] ?? service.name} in Ludhiana | Utkarsh Soft Solutions`
+    document.title = service ? serviceHead(service).title
       : pathname === '/software-company-ludhiana' ? 'Software & IT Company in Ludhiana | Utkarsh Soft Solutions'
       : pathname === '/services' ? 'Software Development Services in Ludhiana | Utkarsh Soft Solutions'
       : `${pathname === '/about' ? 'About' : pathname === '/products' ? 'Products' : title || 'Explore'} | Utkarsh Soft Solutions, Ludhiana`
     document.querySelector('meta[name=description]')?.setAttribute('content', service
-      ? `${service.intro} ${searchNames[service.id] ?? service.name} by Utkarsh Soft Solutions, Ludhiana, Punjab.`
+      ? serviceHead(service).description
       : 'Utkarsh Soft Solutions, Ludhiana: website development, custom software, ERP, mobile apps, AI automation and WhatsApp automation for businesses in Punjab and across India.')
     document.querySelector('link[rel=canonical]')?.setAttribute('href', `https://utkarshsoftsolutions.vercel.app${pathname}`)
     document.querySelector('meta[name=robots]')?.setAttribute('content', title === 'Page not found' ? 'noindex' : 'index, follow, max-image-preview:large')
