@@ -23,3 +23,8 @@ dist-ssr
 *.sln
 *.sw?
 .vite-source-tags.js
+
+# Secrets: only .env.example belongs in git
+.env
+.env.*
+!.env.example
